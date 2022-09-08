@@ -80,6 +80,8 @@ docker volume ls
 docker volume create <volume_name>
 # Crear un contenedor con mongo y con un voumen
 docker run -d --mount srt=<volume_name>,dst=<container_path>
+# Ver la configuración de los volumes y Bind mount
+docker inspect -f "{{json .Mounts}}" <container_id>
 
 docker run -d \
 	--name=nginxtest \
@@ -140,6 +142,23 @@ docker tag ubuntu:my_image lorapitalia/ubuntu:my_image
 # Subir una imagen
 docker push <username>/<image_name>:<my_image_tag>
 docker push lorapitalia/ubuntu:my_image
+```
+## Redes
+```shell
+# Lista las redes
+docker network ls
+# Crea una red "conectable"
+docker network create --attachable <network_name>
+# Inspeccionar una red
+docker network inspect <network_name>
+# Conectar un contenedor a la red
+docker network connect <network_name> <container_name> 
+```
+
+## Variables de entorno
+```shell
+# Correr un contenedor usando varibles de entorno
+docker run --env MY_VAR=foo <image_name>
 ```
 
 Si su imagen está etiquetada con más de una etiqueta, `docker rmi` eliminará la etiqueta, pero no la imagen.
