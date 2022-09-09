@@ -1,4 +1,5 @@
-Básicos
+# Comandos de docker compose
+### Básicos
 ```shell
 # Construir los servicios
 docker-compose build

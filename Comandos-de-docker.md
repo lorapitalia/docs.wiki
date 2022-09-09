@@ -1,5 +1,5 @@
 # Comandos de docker
-### Basicos
+### Básicos
 ```shell
 # Hola mundo con docker
 docker run hello-world
@@ -152,7 +152,9 @@ docker network create --attachable <network_name>
 # Inspeccionar una red
 docker network inspect <network_name>
 # Conectar un contenedor a la red
-docker network connect <network_name> <container_name> 
+docker network connect <network_name> <container_name>
+# Conectar un contenedor directamente a la intefaz del host
+docker run -d --network host nginx
 ```
 
 ## Variables de entorno
