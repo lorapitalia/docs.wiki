@@ -90,3 +90,47 @@ on:
 ### Eventos externos
 Los eventos pueden estar en repository_despatch. Esto permite que los eventos se produzcan desde sistemas externos.
 Para obtener más información sobre los eventos, consulte [Eventos que desencadenan flujos de trabajo](https://docs.github.com/actions/learn-github-actions/events-that-trigger-workflows).
+
+## Exploración de trabajos
+### Trabajos con dependencias
+De forma predeterminada, si un flujo de trabajo contiene varios trabajos, estos se ejecutan en paralelo.
+```yaml
+jobs:
+  startup:
+    runs-on: ubuntu-latest
+    steps:
+
+      - run: ./setup_server_configuration.sh
+  build:
+    steps:
+
+      - run: ./build_new_server.sh
+```
+A veces es posible que necesite que un trabajo espere a que se complete otro trabajo.
+Puede conseguirlo definiendo las dependencias entre los trabajos.
+```yaml
+jobs:
+  startup:
+    runs-on: ubuntu-latest
+    steps:
+
+      - run: ./setup_server_configuration.sh
+  build:
+    needs: startup
+    steps:
+
+      - run: ./build_new_server.sh
+```
+>  Nota
+
+> Si se produce un error en el trabajo de inicio del ejemplo anterior, el trabajo de compilación no se ejecutará.
+
+### Hello GitHub Actions
+GitHub ofrece varias herramientas de aprendizaje para las acciones.
+[Acciones de GitHub: hello-world](https://github.com/skills/hello-github-actions)
+Verá un ejemplo básico de cómo hacer lo siguiente:
+* Organizar e identificar archivos de flujo de trabajo.
+* Agregar scripts ejecutables.
+* Crear bloques de flujos de trabajo y acciones.
+* Desencadenar flujos de trabajo.
+* Detectar registros de flujo de trabajo.
