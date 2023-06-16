@@ -95,3 +95,82 @@ jobs:
   steps:
   # steps omitted for brevity
 ```
+Si queremos realizar la distribución ramificada de entrada y salida, también podemos hacer lo siguiente:
+```yaml
+jobs:
+
+- job: A
+  steps:
+
+  - script: echo' job A.'
+
+
+- job: B
+  dependsOn: A
+  steps:
+
+  - script: echo' job B.'
+
+
+- job: C
+  dependsOn: A
+  steps:
+
+  - script: echo' job C.'
+
+
+- job: D
+  dependsOn:
+
+  - B
+  - C
+  steps:
+
+  - script: echo' job D.'
+
+
+- job: E
+  dependsOn:
+
+  - B
+  - D
+  steps:
+
+  - script: echo' job E.'
+```
+![](https://learn.microsoft.com/es-es/training/wwl-azure/integrate-azure-pipelines/media/jobs-dependency-chart-7231b7f2.png)
+### Recursos
+¿Qué ocurre si el trabajo requiere código fuente en otro repositorio? Tendrá que usar recursos. Los recursos le permiten hacer referencia a:
+otros repositorios
+* pipelines
+* compilaciones (compilaciones clásicas)
+* contenedores (para trabajos de contenedor)
+* packages
+Para hacer referencia al código de otro repositorio, especifique ese repositorio en la sección de recursos y, a continuación, haga referencia a él a través de su alias en el paso de extracción:
+
+```yaml
+resources:
+  repositories:
+
+  - repository: appcode
+    type: git
+    name: otherRepo
+
+steps:
+
+- checkout: appcode
+```
+
+### Variables
+Sería difícil lograr cualquier sofisticación en las canalizaciones sin variables. Aunque esta clasificación es parcialmente mía, existen varios tipos de variables y las canalizaciones no distinguen entre estos tipos. Pero me ha resultado útil clasificar las variables de canalización para ayudar a los equipos a reconocer matices al abordarlas.
+Cada variable es una clave: par de valor. La clave es el nombre de la variable y tiene un valor.
+Para desreferenciar una variable, ajuste la clave en $(). Veamos este ejemplo:
+
+```yaml
+variables:
+  name: John
+steps:
+
+- script: echo "Hello, $(name)!"
+```
+
