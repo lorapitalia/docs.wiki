@@ -104,3 +104,37 @@ Normalmente indican el estado de la rama predeterminada, pero pueden hacer refer
 donde:
 BBBBB es el nombre de la rama.
 Para obtener más información, consulte: [Adición de un distintivo de estado de flujo de trabajo](https://docs.github.com/actions/monitoring-and-troubleshooting-workflows/adding-a-workflow-status-badge).
+
+## Descripción de los procedimientos recomendados para crear acciones
+Es importante seguir los procedimientos recomendados al crear acciones:
+* Cree acciones que se puedan encadenar. No cree acciones monolíticas de gran tamaño. En su lugar, cree acciones funcionales más pequeñas que se puedan encadenar entre sí.
+* Cree versiones de las acciones al igual que hace con otro código. Otros usuarios pueden depender de varias versiones de las acciones. Permita que especifiquen versiones.
+* Proporcione la etiqueta más reciente. Si otros usuarios quieren usar la versión más reciente de la acción, asegúrese de proporcionar la etiqueta más reciente que puedan especificar para obtenerla.
+* Agregue la documentación adecuada. Al igual que sucede con otro código, la documentación ayuda a otros usuarios a usar las acciones y a evitar sorpresas sobre cómo funcionan.
+* Agregue los detalles a los metadatos de action.yml. En la raíz de la acción, tendrá un archivo action.yml. Asegúrese de que se ha rellenado con el autor, el icono y las entradas y salidas esperadas.
+* Considere la posibilidad de contribuir al marketplace. Es más fácil para todos trabajar con acciones cuando todos contribuimos al marketplace. Ayude para evitar que los usuarios deban volver a aprender las mismas cuestiones una y otra vez.
+
+## Uso de secretos en un flujo de trabajo
+Los secretos no se pasan automáticamente a los ejecutores cuando se ejecutan flujos de trabajo.
+En su lugar, cuando se incluye una acción que requiere acceso a un secreto, se usa el contexto de los secretos para proporcionarlo.
+YAML
+```yaml
+  - name: Test Database Connectivity
+    with:
+      db_username: ${{ secrets.DBUserName }}
+      db_password: ${{ secrets.DBPassword }}
+```
+
+### Secretos de la línea de comandos
+Los secretos no se deben pasar directamente como argumentos de línea de comandos, ya que pueden ser visibles para otros usuarios. En su lugar, trátelos como variables de entorno:
+YAML
+```yaml
+  - shell: pwsh
+    env:
+      DB_PASSWORD: ${{ secrets.DBPassword }}
+    run: |
+      db_test "$env:DB_PASSWORD"
+```
+### Limitaciones
+Los flujos de trabajo pueden usar hasta 100 secretos y su tamaño está limitado a 64 KB.
+Para obtener más información sobre la creación de secretos, consulte [Secretos cifrados](https://docs.github.com/actions/security-guides/encrypted-secrets).
