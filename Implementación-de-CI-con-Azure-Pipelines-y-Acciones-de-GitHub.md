@@ -65,3 +65,33 @@ Puede encontrar toda la documentación sobre los desencadenadores [aquí](https:
 * **steps**: el conjunto de pasos que se ejecutarán.
 * **timeoutInMinutes** y cancelTimeoutInMinutes: para controlar los tiempos de espera.
 * **services**: servicios sidecar que puede poner en marcha.
+
+### Dependencias
+```yaml
+jobs:
+
+- job: A
+  steps:
+  # steps omitted for brevity
+
+
+- job: B
+  steps:
+  # steps omitted for brevity
+```
+Dado que no se especificó dependsOn, los trabajos se ejecutarán secuencialmente: primero A y después B.
+Para que ambos trabajos se ejecuten en paralelo, agregamos dependsOn: [] al trabajo B:
+
+```yaml
+jobs:
+
+- job: A
+  steps:
+  # steps omitted for brevity
+
+
+- job: B
+  dependsOn: [] # this removes the implicit dependency on previous stage and causes this to run in parallel.
+  steps:
+  # steps omitted for brevity
+```
