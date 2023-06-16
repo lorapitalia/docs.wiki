@@ -174,3 +174,7 @@ steps:
 - script: echo "Hello, $(name)!"
 ```
 
+### [pipeline y estrategias](https://learn.microsoft.com/es-es/training/modules/integrate-azure-pipelines/3-understand-pipeline-structure)
+### [Plantillas](https://learn.microsoft.com/es-es/training/modules/integrate-azure-pipelines/4-detail-templates)
+
+sacado todo de [Integración con Azure Pipelines](https://learn.microsoft.com/es-es/training/modules/integrate-azure-pipelines/?ns-enrollment-type=learningpath&ns-enrollment-id=learn.wwl.az-400-implement-ci-azure-pipelines-github-actions)
