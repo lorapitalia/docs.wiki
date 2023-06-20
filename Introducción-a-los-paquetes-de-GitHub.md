@@ -8,7 +8,7 @@ Con cualquier cliente de paquete compatible, para publicarlo, debe hacer lo sigu
 
 Elija el paquete y compruebe cómo autenticarse y publicar: [Trabajo con un registro de Paquetes de GitHub](https://docs.github.com/packages/working-with-a-github-packages-registry). Verá los ejemplos siguientes para NuGet y npm.
 
-## registro npm
+### registro npm
 
 Puede autenticarse con npm editando el archivo ~/.npmrc por usuario para incluir su PAT o iniciando sesión en npm en la línea de comandos mediante el nombre de usuario y el token de acceso personal.
 Edite el archivo ~/.npmrc del proyecto para incluir la siguiente línea:
@@ -32,5 +32,38 @@ Para más información, consulte:
 * [Trabajo con el registro de contenedor](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
 * [Trabajo con un registro de Paquetes de GitHub](https://docs.github.com/packages/working-with-a-github-packages-registry)
 * [Acerca de los avisos de seguridad de GitHub](https://docs.github.com/github/managing-security-vulnerabilities/about-github-security-advisories)
+* [Trabajo con el registro de NuGet](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry)
+* [Trabajo con el registro npm](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)
+
+## Instalación de un paquete
+### npm
+
+Debe agregar el archivo .npmrc al proyecto para instalar paquetes desde Paquetes de GitHub.
+1. Autenticación en Paquetes de GitHub.
+2. En el mismo directorio que el archivo package.json, cree o edite un archivo .npmrc.
+3. Incluya una línea que especifique la dirección URL de Paquetes de GitHub y el propietario de la cuenta.
+`@OWNER:registry=https://npm.pkg.github.com`
+>  Nota
+> Reemplace OWNER por el nombre de la cuenta de usuario u organización.
+4. Agregue el archivo .npmrc al repositorio. Consulte "[Adición de un archivo a un repositorio](https://docs.github.com/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)".
+5. Configure package.json en el proyecto para usar el paquete que va a instalar.
+```json
+{
+    "name": "@my-org/server",
+    "version": "1.0.0",
+    "description": "Server app that uses the @octo-org/octo-app package",
+    "main": "index.js",
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@octo-org/octo-app": "1.0.0"
+    }
+}
+```
+6. Instala el paquete.
+7. (Opcional) Si necesita instalar paquetes de otras organizaciones, puede agregar líneas adicionales al archivo `.npmrc`.
+
+Para más información, consulte:
+* [Trabajo con un registro de Paquetes de GitHub](https://docs.github.com/packages/working-with-a-github-packages-registry)
 * [Trabajo con el registro de NuGet](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry)
 * [Trabajo con el registro npm](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry)
