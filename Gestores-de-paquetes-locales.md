@@ -15,3 +15,12 @@ Npm	Sinopia, CNPMjs, Verdaccio	[NPMjs](https://www.npmjs.com/), MyGet, Azure Art
 Maven	Nexus, Artifactory, Archivia	Azure Artifacts, Bintray, JitPack
 Docker	Portus, Quay, Harbor	Docker Hub, Azure Container Registry, Amazon Elastic Container Registry
 Python	Servidor de PyPI	Gemfury
+
+
+### Tutoriales
+Para más información sobre cómo integrar fuentes de NuGet, npm, Maven, Python y Universal, consulte los tutoriales siguientes:
+* [Introducción a los paquetes NuGet en Azure DevOps Services y TFS](https://learn.microsoft.com/es-es/azure/devops/artifacts/get-started-nuget).
+* [Uso de npm para almacenar paquetes JavaScript en Azure DevOps Services o TFS](https://learn.microsoft.com/es-es/azure/devops/artifacts/get-started-npm).
+* [Introducción a los paquetes Maven en Azure DevOps Services y TFS](https://learn.microsoft.com/es-es/azure/devops/artifacts/get-started-maven).
+* [Introducción a los paquetes Python en Azure Artifacts](https://learn.microsoft.com/es-es/azure/devops/artifacts/quickstarts/python-packages).
+* [Publicación y descarga de paquetes universales](https://learn.microsoft.com/es-es/azure/devops/artifacts/quickstarts/universal-packages).
